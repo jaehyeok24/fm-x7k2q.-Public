@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리집 오늘의 미션</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="오늘의 미션"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{--bg:#fff7ea;--card:#fff;--tx:#3b2f20;--mu:#8a7a66;--ac:#ff8a3d;--ok:#34a56b;--ln:#f0e1c8;--sel:#ffe3c2;--es:#e2d5bd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1812;--card:#2a231a;--tx:#f5ead8;--mu:#b8a88f;--ln:#3d3427;--sel:#4a3820;--es:#5a4d3a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1812;--card:#2a231a;--tx:#f5ead8;--mu:#b8a88f;--ln:#3d3427;--sel:#4a3820;--es:#5a4d3a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:18px}
+button,input{font-family:inherit;color:var(--tx)}
+.w{max-width:880px;margin:0 auto;padding:12px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tab{background:var(--card);border:2px solid var(--ln);border-radius:16px;padding:8px 4px;text-align:center;cursor:pointer}
+.tab.on{border-color:var(--ac);background:var(--sel)}
+.tab b{display:block;font-size:17px;margin-top:4px}.tab small{color:var(--mu);font-size:13px}
+.av{border-radius:50%;overflow:hidden;background:var(--sel);display:flex;align-items:center;justify-content:center;margin:0 auto;border:2px solid var(--ln)}
+.av img{width:100%;height:100%;object-fit:cover}
+.seg{display:flex;gap:3px;margin:6px 6px 3px}.seg i{flex:1;height:10px;border-radius:3px;background:var(--ln)}.seg i.on{background:var(--ok)}
+.nav{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0;flex-wrap:wrap}
+.nav button,.btn{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:8px 14px;font-size:17px;cursor:pointer}
+.btn.on,.nav button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row.d{background:rgba(52,165,107,.13)}
+.t b{font-size:19px}.t div{color:var(--mu);font-size:14px}
+.ck{min-width:64px;height:52px;border-radius:14px;border:2px solid var(--ln);background:var(--card);font-size:26px}
+.ck.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.ck.no{background:#7a9;border-color:#7a9;color:#fff;font-size:15px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:330px}
+.dot{width:46px;height:46px;border-radius:50%;border:2px solid var(--ln);background:var(--card);color:var(--mu);font-size:13px}
+.dot.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.min{font-size:13px;color:var(--mu);text-align:right;margin-top:3px}
+.st{font-size:34px;line-height:1;color:var(--es)}.st.f{color:#ffb400}
+.st.h{background:linear-gradient(90deg,#ffb400 50%,var(--es) 50%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.wk{display:flex;justify-content:space-between;margin:8px 0;text-align:center}.wk div{flex:1;font-size:14px;color:var(--mu);border-radius:10px;padding:4px 0}.wk .today{outline:2px solid var(--ac)}
+.rw{font-size:19px;font-weight:700;margin-top:6px}
+.msg{font-size:13px;color:var(--mu);margin:6px 2px}
+.big{font-size:22px;font-weight:700}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .hd{text-align:center;color:var(--mu);font-size:14px}
+.cal .c{background:var(--card);border:1px solid var(--ln);border-radius:10px;min-height:72px;text-align:center;padding:4px 0;font-size:14px;cursor:pointer}
+.cal .c.today{outline:2px solid var(--ac)}.cal .c .st{font-size:28px;display:block}
+.cal .c.e{visibility:hidden}
+.fm{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.fm input[type=text]{border:1px solid var(--ln);background:var(--bg);border-radius:10px;padding:8px;font-size:17px;width:120px}
+#ed{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.45);z-index:20;align-items:center;justify-content:center;padding:16px}#ed.on{display:flex}.lk button.ck,.lk button.dot,.lk .gb button,.lk button.s{opacity:.45;pointer-events:none}.fi{border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:10px;padding:9px;font-size:16px}.tw{overflow-x:auto}.lg{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}.lg th,.lg td{padding:9px 6px;border-bottom:1px solid var(--ln);text-align:right}.lg th{color:var(--mu);font-weight:600}.lg th:nth-child(2),.lg td:nth-child(2),.lg th:first-child,.lg td:first-child{text-align:left}.lg td:first-child{white-space:nowrap}.inc{color:#2a7de1}.out{color:#e0463a}.lg button{border:1px solid var(--ln);background:var(--card);color:var(--mu);border-radius:8px;padding:4px 8px}#ed .card{margin:0;width:100%;max-width:420px}.gb{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.gb button{flex:1;min-width:90px;background:var(--card);border:2px solid var(--ln);border-radius:12px;padding:10px 4px;font-size:15px}.gb button.on{background:var(--ac);border-color:var(--ac);color:#fff}.gt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}.gt button.s{width:44px;height:44px;border-radius:50%;border:2px solid var(--ln);background:var(--card);font-size:22px}
+</style></head><body><div class="w"><div id="app">불러오는 중…</div></div><div id="ed"></div>
+<script>
+var REWARDS=[[5,"🎮 게임 15분 추가!"],[4,"🎮 게임 10분 추가!"],[3,"🎮 게임 5분 추가!"],[0,"💪 별 3개부터 게임 보너스! 별은 월 저금통에 쌓여요"]];
+var WON=500,BONUS=[[5,15],[4,10],[3,5]];
+var TASKS=[
+{id:"a",t:"좋은 아침",s:"잘 일어나기 & 이불 정리",k:"c"},
+{id:"b",t:"큐티&필사",s:"오늘 날짜 큐티 및 필사하기",k:"c"},
+{id:"m",t:"암기고래",s:"영어 단어 10분",k:"m",goal:1,max:3},
+{id:"h",t:"학교 숙제",s:"누르면 완료 → 한 번 더: 숙제 없음(1칸 채워짐)",k:"h"},
+{id:"d",t:"듀오링고",s:"영어 20분 먼저, 그다음 다른 외국어·음악·체스 등. 시간이 없으면 10분만 해도 성공!",k:"m",goal:1,max:6},
+{id:"s",t:"공부 ✨",s:"문제집 공부 · 많이 했으면 2칸, 적으면 1칸만 체크",k:"p",goal:2},
+{id:"x",t:"패드 자유시간",s:"그림 그리기 등 20분, 추가 이용 시 부모님 허락 받기",k:"m",goal:2,max:6,lim:1}];
+var kids=[{n:"지한",e:"🦊"},{n:"지아",e:"🐰"},{n:"수아",e:"🐱"},{n:"수호",e:"🐶"}];
+var cur=0,view="day",tmpPhoto,db=null,live=false,W={},M={},local={},sw="",sm="",uw=null,um=null,G={},gl={},sg="",ug=null,C={},cl={},sc="",uc=null,L={},ll={},pend=0,F={d:"",c:"",i:"",o:""},PIN="130907",LE=0,LD=0,LERR="",isParent=0,plast=0;
+var DN=["월","화","수","목","금","토","일"];
+var day=fmt(new Date()),mon=day.slice(0,7);
+function fmt(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(x<10?"0":"")+x}
+function parse(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function addDays(s,n){var d=parse(s);d.setDate(d.getDate()+n);return fmt(d)}
+function monday(s){var d=parse(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return fmt(d)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function get(k,d){var key=k+"_"+d,c=[local[key],M[key],W[key]],b={t:{}};c.forEach(function(o){if(o&&(!b.ts||(o.ts||0)>b.ts))b=o});return b}
+function ok(t,v){v=v||0;if(t.k==="p")return v>=2;if(t.k==="c")return v===1;if(t.k==="h")return v===1||v===2;return v>=t.goal}
+function done(k,d){var o=get(k,d).t,n=0;TASKS.forEach(function(t){if(!t.lim){var vv=o[t.id]||0;n+=t.k==="p"?Math.min(vv,2):(ok(t,vv)?1:0)}});return n}
+function score(k,d){var n=done(k,d);return n>=7?1:(n>=5?0.5:0)}
+function weekScore(k){var w=monday(day),s=0;for(var i=0;i<7;i++)s+=score(k,addDays(w,i));return s}
+function weekdayScore(k){var w=monday(day),s=0;for(var i=0;i<5;i++)s+=score(k,addDays(w,i));return s}
+function monthScore(k,m){var p=m.split("-"),n=new Date(+p[0],+p[1],0).getDate(),s=0;for(var i=1;i<=n;i++)s+=score(k,m+"-"+(i<10?"0":"")+i);return s}
+function star(sc){return '<span class="st'+(sc===1?" f":(sc?" h":""))+'">★</span>'}
+function av(k,sz){var K=kids[k];return '<div class="av" style="width:'+sz+'px;height:'+sz+'px;font-size:'+Math.round(sz*0.6)+'px">'+(K.p?'<img src="'+K.p+'">':K.e)+'</div>'}
+function msg(s){var e=document.getElementById("msg");if(e)e.textContent=s}
+function won(s){return Math.round(s*WON).toLocaleString("ko-KR")}
+function sb(s){for(var i=0;i<BONUS.length;i++)if(s>=BONUS[i][0])return BONUS[i][1];return 0}
+function gmap(s){var c={};s.docs.forEach(function(x){var o=x.data();c[o.kid+"_"+o.week]=o});return c}
+function gget(k){var key=k+"_"+monday(day),a=gl[key],b=G[key],o=(a&&(!b||(a.ts||0)>=(b.ts||0)))?a:b;return o||{test:"",sx:0,us:0,uu:0}}
+function gsave(k,mut){var o=JSON.parse(JSON.stringify(gget(k))),key=k+"_"+monday(day);o.kid=k;o.week=monday(day);mut(o);o.ts=Date.now();gl[key]=o;render();if(db)db.doc("game/"+key).set(o).catch(function(){msg("저장 실패: 다시 눌러주세요")})}
+function gx(k){var o=gget(k),E=(o.test==="am"?15:0)+sb(weekdayScore(k)),sx=o.test==="sun"?0:Math.max(0,Math.min(E,o.sx||0));return{o:o,E:E,sx:sx,sat:(o.test==="am"||o.test==="pm")?45+sx:0,sun:o.test?45+E-sx:0}}
+function gameView(){
+ var g=gx(cur),o=g.o,T=[["","미통과"],["am","토 오전 통과"],["pm","토 오후·저녁 통과"],["sun","일요일 통과"]],h='<div class="card'+(canWeek()?"":" lk")+'"><b>🎮 이번 주 게임 시간</b><div class="msg">암기고래 시험 결과</div><div class="gb">';
+ T.forEach(function(x){h+='<button class="'+(o.test===x[0]?"on":"")+'" data-gt="'+x[0]+'">'+x[1]+'</button>'});
+ h+='</div>';
+ if(!o.test)return h+'<div class="msg">시험을 통과해야 주말 게임을 할 수 있어요. (토 오전 통과 시 +15분)</div></div>';
+ h+='<div class="msg">추가 시간 '+g.E+'분 = 시험 '+(o.test==="am"?15:0)+'분 + 별 보너스 '+sb(weekdayScore(cur))+'분'+(o.test==="sun"?" · 토요일 게임은 건너뛰어요":"")+'</div>';
+ if(g.E&&o.test!=="sun")h+='<div class="gt"><span>추가 시간 배분</span><span><button class="s" data-gx="-5">−</button> 토 '+g.sx+'분 / 일 '+(g.E-g.sx)+'분 <button class="s" data-gx="5">+</button></span></div>';
+ [["토요일",g.sat,o.us||0,"s"],["일요일",g.sun,o.uu||0,"u"]].forEach(function(r){
+  h+='<div class="gt"><span><b>'+r[0]+'</b> 허용 '+r[1]+'분</span>';
+  if(!r[1])h+='<span class="msg">게임 없음</span></div>';
+  else{var left=r[1]-r[2];h+='<span><button class="s" data-gu="'+r[3]+'-5">−</button> 사용 '+r[2]+'분 <button class="s" data-gu="'+r[3]+'5">+</button></span></div><div class="min">'+(left>=0?"남은 시간 "+left+"분":"⚠️ "+(-left)+"분 초과")+'</div>'}});
+ return h+'</div>';
+}
+function openEd(){var K=kids[cur],e=document.getElementById("ed");tmpPhoto=undefined;e.innerHTML='<div class="card"><b>프로필 수정</b><div class="fm"><input type="text" id="nm" value="'+esc(K.n)+'"><input type="text" id="em" maxlength="4" placeholder="이모지" value="'+esc(K.e)+'"></div><div class="fm"><label class="btn">📷 사진 고르기<input type="file" id="ph" accept="image/*" hidden></label><button class="btn" data-rm="1">사진 지우기</button><span id="pst"></span></div><div class="fm"><button class="btn on" data-sv="1">저장</button><button class="btn" data-cx="1">취소</button></div></div>';e.className="on"}
+function closeEd(){var e=document.getElementById("ed");e.className="";e.innerHTML=""}
+function canDay(){return isParent||day===fmt(new Date())}
+function canWeek(){return isParent||monday(day)===monday(fmt(new Date()))}
+function openPin(){var e=document.getElementById("ed");e.innerHTML='<div class="card"><b>🔒 엄마·아빠 확인</b><div class="fm"><input class="fi" type="password" inputmode="numeric" id="pin" placeholder="비밀번호" style="width:160px"><button class="btn on" data-pok="1">확인</button><button class="btn" data-cx="1">취소</button></div><div class="msg" id="pe"></div></div>';e.className="on";var i=document.getElementById("pin");if(i)i.focus()}
+function lget(k){var a=ll[k],b=L[k],o=(a&&(!b||(a.ts||0)>=(b.ts||0)))?a:b;return o||{items:[]}}
+function lmap(s){var c={};s.docs.forEach(function(x){var o=x.data();c[o.kid]=o});return c}
+function lsave(k,mut){var o=JSON.parse(JSON.stringify(lget(k)));o.kid=k;o.items=o.items||[];mut(o.items);o.ts=Date.now();LERR="";ll[k]=o;render();if(db)db.doc("ledger/"+k).set(o).catch(function(){LERR="저장 실패: 다시 시도해 주세요";render()})}
+function fm(n){return (n<0?"-":"")+Math.abs(n).toLocaleString("ko-KR")+"원"}
+function ledgerView(){
+ F.d=F.d||fmt(new Date());
+ var it=(lget(cur).items||[]).slice().sort(function(a,b){return a.d<b.d?-1:(a.d>b.d?1:(a.id||0)-(b.id||0))}),bal=0,rows="";
+ it.forEach(function(x){bal+=(x.i||0)-(x.o||0);rows+='<tr><td>'+x.d.slice(5).replace("-","/")+'</td><td>'+esc(x.c)+'</td><td class="inc">'+(x.i?fm(x.i):"")+'</td><td class="out">'+(x.o?fm(x.o):"")+'</td><td><b>'+fm(bal)+'</b></td><td>'+(isParent?(LD===x.id?'<button data-ldy="'+x.id+'">삭제</button> <button data-ldn="1">취소</button>':'<button data-le="'+x.id+'">✏️</button> <button data-ld="'+x.id+'">✕</button>'):'')+'</td></tr>'});
+ if(!rows)rows='<tr><td colspan="6" style="text-align:center;color:var(--mu)">아직 기록이 없어요</td></tr>';
+ var ms=mstars(cur,fmt(new Date()).slice(0,7));
+ return '<div class="card" style="margin-top:12px"><span class="msg">'+esc(kids[cur].n)+'의 용돈기입장</span><div class="big">💰 현재 남은 돈 '+fm(bal)+'</div><div class="msg">이번 달 별 저금통 예상 용돈 '+won(ms)+'원 (월말에 "들어온 돈"으로 적어주세요)</div>'+(LERR?'<div class="msg" style="color:#e0463a">'+LERR+'</div>':'')+'</div>'
+ +'<div class="card"><b>✏️ 새로 적기</b> <span class="msg" style="font-size:14px">📌 엄마,아빠만 작성 가능. 변경이나 추가가 필요하면 엄마,아빠에게 문의하세요</span>'+(isParent?'<div class="fm"><input class="fi" type="date" data-f="d" value="'+F.d+'"><input class="fi" type="text" data-f="c" placeholder="내용 (예: 주간 용돈, 과자)" value="'+esc(F.c)+'" style="flex:1;min-width:150px"><input class="fi" type="number" inputmode="numeric" data-f="i" placeholder="들어온 돈" value="'+esc(F.i)+'" style="width:110px"><input class="fi" type="number" inputmode="numeric" data-f="o" placeholder="나간 돈" value="'+esc(F.o)+'" style="width:110px"><button class="btn on" data-la="1">'+(LE?"수정 저장":"추가")+'</button>'+(LE?'<button class="btn" data-lc="1">취소</button>':'')+'</div>':'<div class="fm"><button class="btn" data-pl="1">🔒 엄마·아빠 확인 후 작성</button></div>')+'</div>'
+ +'<div class="card tw"><table class="lg"><tr><th>날짜</th><th>내용</th><th>들어온돈</th><th>나간돈</th><th>남은돈</th><th></th></tr>'+rows+'</table></div>';
+}
+function cmap(s){var c={};s.docs.forEach(function(x){var o=x.data();c[o.kid+"_"+o.month]=o});return c}
+function cget(k,m){var key=k+"_"+m,a=cl[key],b=C[key],o=(a&&(!b||(a.ts||0)>=(b.ts||0)))?a:b;return o||{n:0}}
+function csave(k,m,d){var key=k+"_"+m,o=JSON.parse(JSON.stringify(cget(k,m)));o.kid=k;o.month=m;o.n=Math.max(0,(o.n||0)+d);o.ts=Date.now();cl[key]=o;render();if(db)db.doc("chore/"+key).set(o).catch(function(){alert("저장 실패: 다시 눌러주세요")})}
+function mstars(k,m){return monthScore(k,m)+Math.floor((cget(k,m).n||0)/4)}
+function gauge(n){var r=n%4,h='<div class="seg" style="width:180px;margin:6px 0 2px">';for(var i=0;i<4;i++)h+='<i class="'+(i<r?"on":"")+'" style="height:16px;border-radius:5px"></i>';return h+'</div>'}
+function cs(b){var h='<span style="white-space:nowrap">';for(var i=0;i<5;i++)h+='<span class="st'+(i<b?" f":"")+'" style="font-size:26px">★</span>';return h+(b>5?" +"+(b-5):"")+'</span>'}
+function choreCard(){var h='<div class="card"><b>🧹 집안일 돕기</b><div class="msg">4번 도우면 보너스 별 1개 ⭐ (월 별 저금통에 더해져요)</div>';
+ kids.forEach(function(K,i){var n=cget(i,mon).n||0,b=Math.floor(n/4);
+  h+='<div class="gt"><span style="display:flex;align-items:center;gap:8px"><span style="width:44px">'+av(i,40)+'</span><span><b>'+esc(K.n)+'</b> '+cs(b)+gauge(n)+'<div class="msg">'+n+'회 · '+(n>0&&n%4===0?"🌟 별 획득! 새 게이지 시작":"다음 별까지 "+(4-n%4)+"회")+'</div></span></span><span><button class="s" data-ch="'+i+'|-1">−</button> <button class="s" data-ch="'+i+'|1">+</button></span></div>'});
+ return h+'</div>'}
+function save(k,d,mut){
+ var o=JSON.parse(JSON.stringify(get(k,d)));o.kid=k;o.date=d;o.week=monday(d);o.month=d.slice(0,7);o.t=o.t||{};mut(o.t);o.ts=Date.now();
+ local[k+"_"+d]=o;render();
+ if(db)db.doc("log/"+k+"_"+d).set(o).catch(function(){msg("저장 실패: 다시 눌러주세요")});
+}
+function toMap(s){var c={};s.docs.forEach(function(x){var o=x.data();c[o.kid+"_"+o.date]=o});return c}
+function resub(){
+ if(!db)return;
+ var w=monday(day);
+ if(w!==sw){sw=w;if(uw)uw();uw=db.collection("log").where("week","==",w).onSnapshot(function(s){W=toMap(s);local={};live=true;render()},function(){msg("연동 오류")})}
+ if(w!==sg){sg=w;if(ug)ug();ug=db.collection("game").where("week","==",w).onSnapshot(function(s){G=gmap(s);gl={};render()},function(){msg("연동 오류")})}
+ if(mon!==sc){sc=mon;if(uc)uc();uc=db.collection("chore").where("month","==",mon).onSnapshot(function(s){C=cmap(s);cl={};render()},function(){msg("연동 오류")})}
+ if(mon!==sm){sm=mon;if(um)um();um=db.collection("log").where("month","==",mon).onSnapshot(function(s){M=toMap(s);local={};live=true;render()},function(){msg("연동 오류")})}
+}
+function dayView(){
+ var today=fmt(new Date()),pd=parse(day),o=get(cur,day),t=o.t,h="";
+ h+='<div class="nav"><button data-n="-1">◀</button><span class="big">'+(pd.getMonth()+1)+'월 '+pd.getDate()+'일 ('+DN[(pd.getDay()+6)%7]+')</span><button data-n="1">▶</button>'+(day!==today?'<button data-n="0">오늘</button>':'')+'<button data-pen="1">✏️ 프로필</button></div>';
+
+ var wkd=weekDow();if(!canDay())h+='<div class="card" style="background:rgba(224,70,58,.12)">🔒 지난 날짜는 엄마·아빠만 수정할 수 있어요 <button class="btn" data-pl="1">🔓 부모님 확인</button></div>';
+ h+='<div class="'+(canDay()?"":"lk")+'">';TASKS.forEach(function(T){var v=t[T.id]||0,d=ok(T,v);
+  h+='<div class="card row'+(d&&!T.lim?" d":"")+'"><div class="t"><b>'+T.t+'</b><div>'+T.s+'</div></div>';
+  if(T.k==="m"){h+='<div><div class="dots">';
+   for(var n=1;n<=T.max;n++)h+='<button class="dot'+(v>=n?" on":"")+'" data-m="'+T.id+'" data-v="'+n+'">'+(n*10)+'</button>';
+   h+='</div><div class="min">총 '+(v*10)+'분'+(T.lim&&v>2?" · ⚠️ 부모님 허락 받기":"")+(T.id==="d"&&v>2?" · 👍 자율 추가!":"")+'</div></div>'}
+  else if(T.k==="p")h+='<div style="display:flex;gap:8px"><button class="ck'+(v>=1?" on":"")+'" data-p="'+T.id+'" data-v="1">'+(v>=1?"✓":"")+'</button><button class="ck'+(v>=2?" on":"")+'" data-p="'+T.id+'" data-v="2">'+(v>=2?"✓":"")+'</button></div>';
+  else h+='<button class="ck'+(v===1?" on":"")+(v===2?" no":"")+'" data-c="'+T.id+'">'+(v===2?"없음":(v===1?"✓":""))+'</button>';
+  h+='</div>'});
+ h+='</div>';h+='<div class="msg">'+(o.ts?"마지막 체크: "+new Date(o.ts).toLocaleTimeString("ko-KR",{hour:"numeric",minute:"2-digit"}):"아직 체크 전")+(db?(live?" · 🟢 실시간 연동 중":" · 연동 중…"):" · ⚠️ 이 기기는 연동 안 됨(저장 안 됨)")+'</div><div class="msg" id="msg"></div>';
+ var wk=monday(day),s=weekScore(cur),ws=weekdayScore(cur),r=REWARDS.filter(function(x){return ws>=x[0]})[0][1];
+ h+='<div class="card"><b>'+esc(kids[cur].n)+'의 이번 주 별 ★ '+s+'개</b><div class="wk">';
+ for(var i=0;i<7;i++){var dd=addDays(wk,i);h+='<div'+(dd===today?' class="today"':'')+'>'+star(score(cur,dd))+'<br>'+DN[i]+'</div>'}
+ var ms=mstars(cur,day.slice(0,7));h+='</div><div class="rw">'+r+'</div><div class="msg">🎮 평일(월~금) 별 ★'+ws+'개 기준 · 게임 추가 3개 +5분 · 4개 +10분 · 5개 +15분 (토·일 중 선택, 주말·보너스 별은 미포함)</div><div class="msg">이번 달 별 저금통 ★ '+ms+'개 → 💰 예상 용돈 '+won(ms)+'원 (별 1개 = '+WON+'원, 월말일 지급)</div></div>'+gameView();
+ return h;
+}
+function weekDow(){var g=(parse(day).getDay()+6)%7;return g<5}
+function monthView(){
+ var p=mon.split("-"),y=+p[0],m=+p[1],first=new Date(y,m-1,1),lead=first.getDay(),n=new Date(y,m,0).getDate(),today=fmt(new Date()),h="";
+ h+='<div class="nav"><button data-mn="-1">◀</button><span class="big">'+y+'년 '+m+'월</span><button data-mn="1">▶</button></div><div class="card"><div class="cal">';
+ ["일","월","화","수","목","금","토"].forEach(function(x){h+='<div class="hd">'+x+'</div>'});
+ for(var i=0;i<lead;i++)h+='<div class="c e"></div>';
+ for(var d=1;d<=n;d++){var ds=mon+"-"+(d<10?"0":"")+d;h+='<div class="c'+(ds===today?" today":"")+'" data-day="'+ds+'">'+d+star(score(cur,ds))+'</div>'}
+ var tot=0;h+='</div></div>'+choreCard()+'<div class="card"><b>⭐ '+m+'월 별 저금통 · 예상 용돈</b>';
+ kids.forEach(function(K,i){var s=mstars(i,mon),full=0;for(var d=1;d<=n;d++)if(done(i,mon+"-"+(d<10?"0":"")+d)===7)full++;
+  tot+=s;
+  h+='<div class="row" style="margin-top:10px"><div style="width:56px">'+av(i,48)+'</div><div style="flex:1"><b>'+esc(K.n)+'</b> ★ '+s+'개 <span class="msg">(모두 완료 '+full+'일 · 집안일 보너스 ★'+Math.floor((cget(i,mon).n||0)/4)+')</span><div class="msg">💰 예상 용돈 '+won(s)+'원</div></div></div>'});
+ return h+'<div class="msg" style="margin-top:12px">가족 합계 ★ '+tot+'개 · 💰 '+won(tot)+'원 (월말일 지급)</div></div>';
+}
+function render(){
+ if(document.activeElement&&document.activeElement.getAttribute&&document.activeElement.getAttribute("data-f")){pend=1;return}pend=0;
+ 
+ var h='<div class="nav" style="margin-top:0"><button class="'+(view==="day"?"on":"")+'" data-v2="day">📋 오늘 미션</button><button class="'+(view==="month"?"on":"")+'" data-v2="month">📅 월간 달력</button><button class="'+(view==="ledger"?"on":"")+'" data-v2="ledger">💰 용돈기입장</button><button data-pl="1">'+(isParent?"🔓 부모님 모드 (잠그기)":"🔒")+'</button>'+(isParent?'<button data-bk="open">💾 백업</button>':'')+'</div><div class="tabs">';
+ kids.forEach(function(K,i){var n=done(i,day),s='';for(var j=0;j<7;j++)s+='<i class="'+(j<n?"on":"")+'"></i>';
+  h+='<div class="tab'+(i===cur?" on":"")+'" data-k="'+i+'">'+av(i,56)+'<b>'+esc(K.n)+'</b><div class="seg">'+s+'</div><small>'+(n===7?"✅ 모두 완료!":(7-n)+"칸 남음")+' · ★'+weekScore(i)+'</small></div>'});
+ h+='</div>'+(view==="day"?dayView():(view==="month"?monthView():ledgerView()));
+ document.getElementById("app").innerHTML=h;
+}
+document.addEventListener("click",function(e){
+ var el=e.target.closest?e.target.closest("[data-k],[data-n],[data-c],[data-m],[data-pen],[data-sv],[data-rm],[data-v2],[data-mn],[data-day],[data-gt],[data-gx],[data-gu],[data-cx],[data-ch],[data-p],[data-la],[data-ld],[data-le],[data-ldy],[data-ldn],[data-lc],[data-pl],[data-pok],[data-bk]"):null;if(!el)return;
+ var a=el.dataset;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();if(isParent&&Date.now()-plast>600000)isParent=0;plast=Date.now();if((a.c||a.m||a.p)&&!canDay()){render();return}if((a.gt!==undefined||a.gx||a.gu)&&!canWeek()){render();return}if((a.la||a.ld||a.le||a.ldy)&&!isParent){render();return}
+ if(a.bk){bk(a.bk)}
+ else if(a.gt!==undefined){gsave(cur,function(o){o.test=a.gt})}
+ else if(a.gx){var g0=gx(cur),nx2=Math.max(0,Math.min(g0.E,g0.sx+ +a.gx));gsave(cur,function(o){o.sx=nx2})}
+ else if(a.gu){var f=a.gu.charAt(0)==="s"?"us":"uu",dl=+a.gu.slice(1);gsave(cur,function(o){o[f]=Math.max(0,(o[f]||0)+dl)})}
+ else if(a.cx!==undefined){closeEd()}
+ else if(a.pl){if(isParent){isParent=0;render()}else openPin()}
+ else if(a.pok){var pv=document.getElementById("pin");if(pv&&pv.value===PIN){isParent=1;plast=Date.now();closeEd();render()}else{var pe=document.getElementById("pe");if(pe)pe.textContent="비밀번호가 달라요"}}
+ else if(a.la){var li=Math.max(0,parseInt(F.i,10)||0),lo=Math.max(0,parseInt(F.o,10)||0);if(!F.c&&!li&&!lo)return;var ld=F.d||fmt(new Date()),lc=F.c;F.c="";F.i="";F.o="";var le0=LE;LE=0;lsave(cur,function(items){if(le0){for(var q=0;q<items.length;q++)if(items[q].id===le0){items[q].d=ld;items[q].c=lc;items[q].i=li;items[q].o=lo}}else items.push({id:Date.now(),d:ld,c:lc,i:li,o:lo})})}
+ else if(a.ld){LD=+a.ld;render()}
+ else if(a.ldn!==undefined){LD=0;render()}
+ else if(a.ldy){var lid=+a.ldy;LD=0;lsave(cur,function(items){for(var q=items.length-1;q>=0;q--)if(items[q].id===lid)items.splice(q,1)})}
+ else if(a.le){var li2=+a.le,it2=(lget(cur).items||[]).filter(function(z){return z.id===li2})[0];if(it2){LE=li2;F.d=it2.d;F.c=it2.c;F.i=it2.i?String(it2.i):"";F.o=it2.o?String(it2.o):"";render()}}
+ else if(a.lc!==undefined){LE=0;F.c="";F.i="";F.o="";render()}
+ else if(a.p){var pn=+a.v,pk=a.p;save(cur,day,function(t){t[pk]=(t[pk]===pn)?pn-1:pn})}
+ else if(a.ch){var q=a.ch.split("|");csave(+q[0],mon,+q[1])}
+ else if(a.k!==undefined){cur=+a.k;LE=0;LD=0;render()}
+ else if(a.v2){view=a.v2;if(view==="month")mon=day.slice(0,7);resub();render()}
+ else if(a.n!==undefined){day=a.n==="0"?fmt(new Date()):addDays(day,+a.n);mon=day.slice(0,7);resub();render()}
+ else if(a.mn){var p=mon.split("-"),d=new Date(+p[0],+p[1]-1+ +a.mn,1);mon=fmt(d).slice(0,7);resub();render()}
+ else if(a.day){day=a.day;view="day";resub();render()}
+ else if(a.c){save(cur,day,function(t){t[a.c]=((t[a.c]||0)+1)%(a.c==="h"?3:2)})}
+ else if(a.m){var n=+a.v;save(cur,day,function(t){t[a.m]=(t[a.m]===n)?n-1:n})}
+ else if(a.pen!==undefined){openEd()}
+ else if(a.rm){tmpPhoto="";document.getElementById("pst").textContent="삭제 예정 ✓"}
+ else if(a.sv){var o=kids[cur],nm=document.getElementById("nm").value,em=document.getElementById("em").value;
+  kids[cur]={n:nm||o.n,e:em||o.e,p:tmpPhoto!==undefined?tmpPhoto:o.p};tmpPhoto=undefined;closeEd();render();
+  if(db){var clean=kids.map(function(k){var q={n:String(k.n),e:String(k.e)};if(k.p)q.p=k.p;return q});db.doc("config/kids2").set({list:clean}).catch(function(er){alert("프로필 저장 실패: "+(er&&er.message?er.message:"다시 시도해주세요"))})}}
+});
+document.addEventListener("input",function(e){var f=e.target.getAttribute&&e.target.getAttribute("data-f");if(f)F[f]=e.target.value});
+document.addEventListener("focusout",function(e){if(e.target.getAttribute&&e.target.getAttribute("data-f"))setTimeout(function(){if(pend)render()},700)});
+document.addEventListener("change",function(e){
+ if(e.target.id!=="ph"||!e.target.files[0])return;
+ var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){
+  var c=document.createElement("canvas"),z=160,s=Math.min(im.width,im.height);c.width=c.height=z;
+  c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,z,z);tmpPhoto=c.toDataURL("image/jpeg",0.8);
+  document.getElementById("pst").textContent="사진 선택됨 ✓ 저장을 눌러주세요"};im.src=r.result};
+ r.readAsDataURL(e.target.files[0]);
+});
+
+
+function bkOpen(){var e=document.getElementById("ed");e.innerHTML='<div class="card" style="max-width:560px"><b>💾 백업 / 복원</b><div class="msg">내보내기: 글상자 내용을 전체 복사(또는 파일 저장)해 두세요. 복원: 붙여넣고 가져오기(같은 항목은 덮어써요).</div><textarea id="bkt" class="fi" style="width:100%;height:160px;font-size:12px" placeholder="백업 내용"></textarea><div class="fm"><button class="btn" data-bk="exp">⬇ 내보내기</button><button class="btn" data-bk="dl">파일로 저장</button><button class="btn" data-bk="imp">⬆ 가져오기</button><button class="btn" data-cx="1">닫기</button></div><div class="msg" id="bkm"></div></div>';e.className="on"}
+function bkm(s){var e=document.getElementById("bkm");if(e)e.textContent=s}
+function bkGet(cb){var cols=["log","game","chore","ledger"],out={},left=cols.length+1,us=[];
+ function fin(k,v){if(k in out)return;out[k]=v;if(--left===0){us.forEach(function(u){if(u)u()});cb(out)}}
+ cols.forEach(function(c){us.push(db.collection(c).onSnapshot(function(s){fin(c,s.docs.map(function(x){return{id:x.id,data:x.data()}}))},function(){bkm("읽기 실패")}))});
+ us.push(db.doc("config/kids2").onSnapshot(function(s){fin("kids2",s.exists?s.data():null)},function(){bkm("읽기 실패")}))}
+var bkc=0;
+function bk(w){
+ if(w==="open"){if(isParent)bkOpen();return}
+ if(!isParent||!db)return;
+ var t=document.getElementById("bkt");
+ if(w==="exp"||w==="dl"){bkm("읽는 중…");bkGet(function(o){o.v=1;o.at=new Date().toISOString();var js=JSON.stringify(o);if(t){t.value=js;t.focus();t.select()}
+  bkm("완료: log "+o.log.length+" · game "+o.game.length+" · chore "+o.chore.length+" · ledger "+o.ledger.length+" · 프로필 "+(o.kids2?"있음":"없음"));
+  if(w==="dl"){try{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([js],{type:"application/json"}));a.download="family-missions-backup-"+fmt(new Date())+".json";document.body.appendChild(a);a.click();a.remove()}catch(e){bkm("파일 저장이 막혀 있어요. 글상자 내용을 복사해 주세요.")}}})}
+ else if(w==="imp"){var o;try{o=JSON.parse((t&&t.value)||"")}catch(e){bkm("백업 내용이 올바르지 않아요");return}
+  if(!bkc){bkc=1;bkm("log "+(o.log||[]).length+" · game "+(o.game||[]).length+" · chore "+(o.chore||[]).length+" · ledger "+(o.ledger||[]).length+" · 프로필 "+(o.kids2?"있음":"없음")+" — 맞으면 ‘가져오기’를 한 번 더 누르세요");return}
+  bkc=0;var jobs=[];["log","game","chore","ledger"].forEach(function(c){(o[c]||[]).forEach(function(x){jobs.push(db.doc(c+"/"+x.id).set(x.data))})});if(o.kids2&&o.kids2.list)jobs.push(db.doc("config/kids2").set(o.kids2));
+  bkm("가져오는 중… "+jobs.length+"건");Promise.all(jobs).then(function(){bkm("✅ "+jobs.length+"건 가져오기 완료");},function(){bkm("⚠️ 일부 실패: 다시 시도해 주세요")})}
+}
+render();
+function initDb(d){
+ if(!d){document.getElementById("app").innerHTML='<div class="card"><b>⚙️ 설정이 필요해요</b><div class="msg">config.js 에 Firebase 설정값을 넣어 주세요.</div></div>';return}
+ db=d;
+ db.doc("config/kids2").onSnapshot(function(s){var d=s.exists?s.data():null;if(d&&d.list&&d.list.length===4){kids=JSON.parse(JSON.stringify(d.list));render()}});
+ resub();render();
+ db.collection("ledger").onSnapshot(function(s){L=lmap(s);ll={};render()},function(){msg("연동 오류")});
+}
+</script>
+<script src="config.js"></script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,doc,setDoc,onSnapshot,collection,query,where} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+(function(){
+ var C=window.FB_CONFIG;
+ if(!C||!C.projectId||String(C.apiKey).indexOf("PASTE")===0){initDb(null);return}
+ var fs=getFirestore(initializeApp(C));
+ var snapD=function(s){return{exists:s.exists(),data:function(){return s.data()}}};
+ var snapC=function(s){return{docs:s.docs.map(function(x){return{id:x.id,data:function(){return x.data()}}})}};
+ function colApi(c,q){return{where:function(f,op,v){return colApi(c,[f,op,v])},onSnapshot:function(ok,err){var r=collection(fs,c);if(q)r=query(r,where(q[0],q[1],q[2]));return onSnapshot(r,function(s){ok(snapC(s))},err)}}}
+ initDb({doc:function(p){return{set:function(o){return setDoc(doc(fs,p),o)},onSnapshot:function(ok,err){return onSnapshot(doc(fs,p),function(s){ok(snapD(s))},err)}}},collection:function(c){return colApi(c)}});
+})();
+</script>
+</body></html>
